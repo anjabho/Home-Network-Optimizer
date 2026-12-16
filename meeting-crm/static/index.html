@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting CRM</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Meeting CRM</div>
+  <nav id="nav">
+    <button data-view="overview" class="active">Overview</button>
+    <button data-view="calls">Calls</button>
+    <button data-view="deals">Deals</button>
+    <button data-view="promises">Promises</button>
+    <button data-view="followups">Follow-ups</button>
+    <button data-view="people">People</button>
+    <button data-view="ask">Ask</button>
+  </nav>
+  <button class="primary" id="newCallBtn">+ New call</button>
+</header>
+
+<main>
+  <h1 id="tagline">Every call gets a score.</h1>
+  <section id="view"></section>
+</main>
+
+<!-- call detail drawer -->
+<aside id="drawer" class="drawer hidden" aria-hidden="true">
+  <div class="drawer-inner" id="drawerBody"></div>
+</aside>
+<div id="scrim" class="scrim hidden"></div>
+
+<!-- new call modal -->
+<dialog id="newCall">
+  <form method="dialog" id="newCallForm">
+    <h2>Log a call</h2>
+    <p class="muted">Paste a transcript or rough notes, upload a .txt/.vtt/.srt file, or dictate. The agents do the rest.</p>
+    <div class="row">
+      <label>Title<input name="title" placeholder="e.g. Discovery - Khan Furniture" required></label>
+      <label>Company<input name="company" placeholder="optional, Claude will detect it" list="companyList"></label>
+      <label class="narrow">Date<input name="call_date" type="date"></label>
+    </div>
+    <datalist id="companyList"></datalist>
+    <label>Transcript / notes
+      <textarea name="transcript" rows="12" placeholder="Me: Thanks for your time...&#10;Client: ..." required></textarea>
+    </label>
+    <div class="row between">
+      <div class="row">
+        <button type="button" id="dictateBtn" class="ghost">● Dictate</button>
+        <label class="ghost file">Upload file<input type="file" id="fileInput" accept=".txt,.vtt,.srt,.md,text/plain" hidden></label>
+        <span id="dictateStatus" class="muted small"></span>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost" id="cancelNew">Cancel</button>
+        <button class="primary" id="submitNew">Analyse call</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
